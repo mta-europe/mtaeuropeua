@@ -1,0 +1,378 @@
+HTML<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTA Europe | Преміум Авто з Європи</title>
+    <meta name="description" content="MTA Europe — преміум автомобілі Mercedes-Benz, Toyota, Audi, BMW з Європи та США. Розтаможення включено, вигідні ціни.">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --accent-color: #007bff;
+            --card-bg: #f8f9fa;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        body.dark-mode {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --accent-color: #4da6ff;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg-color); color: var(--text-color); line-height: 1.6; transition: background 0.5s, color 0.5s; }
+        
+        header {
+            background-image: url('https://media.zenfs.com/en/road_track_223/e499e1efddb790c486572f53e61def58');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .logo { font-size: 4rem; font-weight: bold; color: var(--accent-color); text-shadow: 0 0 15px rgba(0,123,255,0.5); position: relative; z-index: 1; }
+        .subtitle { font-size: 1.8rem; opacity: 0.9; position: relative; z-index: 1; }
+
+        nav {
+            background: var(--accent-color);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        .nav-links {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: opacity 0.3s;
+        }
+        .nav-links a:hover { opacity: 0.8; }
+
+        main { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+
+        section { margin-bottom: 100px; }
+        h2 { text-align: center; margin-bottom: 50px; color: var(--accent-color); font-size: 2.5rem; text-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+        #about p {
+            text-align: center;
+            font-size: 1.3rem;
+            max-width: 900px;
+            margin: 30px auto;
+            line-height: 1.9;
+        }
+
+        .catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 50px;
+        }
+        .car {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.4s, box-shadow 0.4s;
+            text-align: center;
+            padding: 20px;
+        }
+        .car:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,123,255,0.2);
+        }
+        .car img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+        }
+        .car-title {
+            font-size: 1.8rem;
+            margin: 20px 0 10px;
+            color: var(--accent-color);
+        }
+        .car-price {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        .comments {
+            margin-top: 20px;
+            text-align: left;
+            font-size: 1rem;
+        }
+        .comment {
+            background: rgba(0,123,255,0.1);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        .add-comment {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid var(--accent-color);
+            border-radius: 10px;
+        }
+        .add-comment-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #theme-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+        }
+
+        #videos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 50px;
+        }
+        .video-item {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .video-item h3 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        iframe {
+            width: 100%;
+            height: 315px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        #specs { background: var(--card-bg); padding: 60px; border-radius: 20px; box-shadow: var(--shadow); margin-bottom: 100px; }
+        .spec-section { margin-bottom: 60px; }
+        .spec-section h3 { color: var(--accent-color); margin-bottom: 20px; font-size: 2rem; }
+
+        #contact { text-align: center; font-size: 1.4rem; margin-bottom: 100px; }
+
+        footer { background: var(--accent-color); color: white; text-align: center; padding: 40px; }
+
+        @media (max-width: 768px) {
+            .catalog, #videos { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">MTA Europe</div>
+        <div class="subtitle">Преміум автомобілі з Європи та США</div>
+    </header>
+
+    <nav>
+        <div class="nav-links">
+            <a href="#about">Про нас</a>
+            <a href="#cars">Автомобілі</a>
+            <a href="#videos">Презентації</a>
+            <a href="#contact">Контакти</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="about">
+            <h2>Про нас</h2>
+            <p>Наша компанія спеціалізується на продажу нових та вживаних автомобілів Mercedes-Benz, Toyota та Audi (2015–2025 років випуску) безпосередньо з Європи.</p>
+            <p>Автомобілі постачаються під ключ — готові до реєстрації та експлуатації в Україні.</p>
+            <p>У ціну входить повне розтаможення автомобіля.</p>
+            <p>За необхідності надішлемо повний пакет документів на авто для ознайомлення.</p>
+            <p>Якщо автомобіль має пошкодження, ціна автоматично знижується. За бажанням покупця ремонт виконується:<br>
+            на офіційному СТО автоконцерну в країні збірки (оригінальні запчастини та гарантія виробника),<br>
+            або вже в Україні у нового власника.</p>
+            <p>У випадку, якщо покупець обирає ремонт на СТО компанії, всі процеси відновлення (фото, відео, звіти) будуть надсилатися покупцеві для перевірки та контролю.</p>
+            <p>Якісні європейські авто за вигідними цінами з прозорими умовами!</p>
+        </section>
+
+        <section id="cars">
+            <h2>Доступні Автомобілі</h2>
+            <div class="catalog">
+                <div class="car">
+                    <img src="https://static.vecteezy.com/system/resources/previews/030/928/131/non_2x/white-luxury-car-isolated-on-transparent-background-3d-rendering-illustration-free-png.png" alt="Mercedes-Benz S-Class білий">
+                    <div class="car-title">Mercedes-Benz S-Class</div>
+                    <div class="car-price">45 000 $</div>
+                    <div class="comments" id="comments-mercedes"></div>
+                    <input type="text" class="add-comment" placeholder="Ваш коментар..." data-car="mercedes">
+                    <button class="add-comment-btn" onclick="addComment('mercedes')">Додати</button>
+                </div>
+
+                <div class="car">
+                    <img src="https://www.pngmart.com/files/10/Black-Toyota-Camry-PNG-File.png" alt="Toyota Camry 2020 чорна">
+                    <div class="car-title">Toyota Camry 2020</div>
+                    <div class="car-price">20 000 $</div>
+                    <div class="comments" id="comments-camry"></div>
+                    <input type="text" class="add-comment" placeholder="Ваш коментар..." data-car="camry">
+                    <button class="add-comment-btn" onclick="addComment('camry')">Додати</button>
+                </div>
+
+                <div class="car">
+                    <img src="https://www.pngmart.com/files/22/Audi-A8-TFSI-E-PNG-Isolated-Pic.png" alt="Audi A8 2022 сіра">
+                    <div class="car-title">Audi A8 2022</div>
+                    <div class="car-price">50 000 $</div>
+                    <div class="comments" id="comments-audi"></div>
+                    <input type="text" class="add-comment" placeholder="Ваш коментар..." data-car="audi">
+                    <button class="add-comment-btn" onclick="addComment('audi')">Додати</button>
+                </div>
+
+                <div class="car">
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/019/545/841/small/realistic-suv-isolated-on-transparent-background-3d-rendering-illustration-free-png.png" alt="Toyota Land Cruiser 300 чорний">
+                    <div class="car-title">Toyota Land Cruiser 300</div>
+                    <div class="car-price">85 000 $</div>
+                    <div class="comments" id="comments-lc300"></div>
+                    <input type="text" class="add-comment" placeholder="Ваш коментар..." data-car="lc300">
+                    <button class="add-comment-btn" onclick="addComment('lc300')">Додати</button>
+                </div>
+
+                <div class="car">
+                    <img src="https://www.pngmart.com/files/22/BMW-X7-Download-PNG-Image.png" alt="BMW X7 білий">
+                    <div class="car-title">BMW X7</div>
+                    <div class="car-price">70 000 $</div>
+                    <div class="comments" id="comments-x7"></div>
+                    <input type="text" class="add-comment" placeholder="Ваш коментар..." data-car="x7">
+                    <button class="add-comment-btn" onclick="addComment('x7')">Додати</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="videos">
+            <h2>Презентації Автомобілів</h2>
+            <div class="video-item">
+                <h3>Mercedes-Benz S-Class</h3>
+                <iframe src="https://www.youtube.com/embed/V8wIrkpi64E" allowfullscreen></iframe>
+            </div>
+            <div class="video-item">
+                <h3>Toyota Camry 2020</h3>
+                <iframe src="https://www.youtube.com/embed/-7sMcYdkcAQ" allowfullscreen></iframe>
+            </div>
+            <div class="video-item">
+                <h3>Audi A8 2022</h3>
+                <iframe src="https://www.youtube.com/embed/6z1qk-OItes" allowfullscreen></iframe>
+            </div>
+            <div class="video-item">
+                <h3>Toyota Land Cruiser 300</h3>
+                <iframe src="https://www.youtube.com/embed/0oR9b6t_3xU" allowfullscreen></iframe>
+            </div>
+            <div class="video-item">
+                <h3>BMW X7</h3>
+                <iframe src="https://www.youtube.com/embed/0Z9P8Xj7JqU" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section id="specs">
+            <h2>Характеристики Автомобілів</h2>
+            <div class="spec-section">
+                <h3>Mercedes-Benz S-Class</h3>
+                <p>Потужний двигун 4.0 л V8, 496 к.с., розгін 0-100 км/год за 4.4 с, повний привід, преміум інтер'єр з шкірою, адаптивна підвіска, повна LED-оптика. Ідеальний для комфорту та статусу.</p>
+            </div>
+            <div class="spec-section">
+                <h3>Toyota Camry 2020</h3>
+                <p>Двигун 2.5 л, 203 к.с., автоматична коробка, передній привід, витрата 7 л/100 км, система безпеки Toyota Safety Sense, мультимедіа з Apple CarPlay. Надійний седан для щоденного використання.</p>
+            </div>
+            <div class="spec-section">
+                <h3>Audi A8 2022</h3>
+                <p>Двигун 3.0 л TFSI, 340 к.с., Quattro повний привід, 8-ступінчаста АКПП, адаптивні фари Matrix LED, віртуальна панель приладів, масажні сидіння. Люксовий седан з передовими технологіями.</p>
+            </div>
+            <div class="spec-section">
+                <h3>Toyota Land Cruiser 300</h3>
+                <p>Двигун 3.5 л V6 twin-turbo, 409 к.с., повний привід, 10-ступінчаста АКПП, система безпеки Toyota Safety Sense 2.5, мультимедіа з великим екраном. Легендарний позашляховик з неперевершеною прохідністю та комфортом.</p>
+            </div>
+            <div class="spec-section">
+                <h3>BMW X7</h3>
+                <p>Двигун 3.0 л дизель/бензин, до 381 к.с., повний привід xDrive, 8-ступінчаста АКПП, лазерні фари, віртуальна панель приладів, третій ряд сидінь, масажні крісла. Найбільший люксовий SUV від BMW.</p>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Контакти</h2>
+            <p>Телефон: +380 63 066 34 16</p>
+            <p>Зв'яжіться з нами для консультації та актуальних пропозицій!</p>
+            <div class="social">
+                <a href="https://t.me/yourchannel" target="_blank">Telegram-канал MTA Europe</a>
+            </div>
+        </section>
+    </main>
+
+    <button id="theme-toggle">НІЧНИЙ РЕЖИМ</button>
+
+    <footer>
+        <p>&copy; 2026 MTA Europe. Всі права захищено.</p>
+        <p>Доставка по всій Україні | Повна перевірка авто | Юридична чистота</p>
+    </footer>
+
+    <script>
+        const toggle = document.getElementById('theme-toggle');
+        toggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            toggle.textContent = document.body.classList.contains('dark-mode') ? 'ДЕННИЙ РЕЖИМ' : 'НІЧНИЙ РЕЖИМ';
+        });
+
+        function addComment(carId) {
+            const input = document.querySelector(`input[data-car="${carId}"]`);
+            const commentText = input.value.trim();
+            if (commentText) {
+                const commentsDiv = document.getElementById(`comments-${carId}`);
+                const newComment = document.createElement('div');
+                newComment.classList.add('comment');
+                newComment.textContent = commentText;
+                commentsDiv.appendChild(newComment);
+                input.value = '';
+
+                let comments = JSON.parse(localStorage.getItem(`comments-${carId}`) || '[]');
+                comments.push(commentText);
+                localStorage.setItem(`comments-${carId}`, JSON.stringify(comments));
+            }
+        }
+
+        window.onload = () => {
+            ['mercedes', 'camry', 'audi', 'lc300', 'x7'].forEach(carId => {
+                const commentsDiv = document.getElementById(`comments-${carId}`);
+                let comments = JSON.parse(localStorage.getItem(`comments-${carId}`) || '[]');
+                comments.forEach(text => {
+                    const newComment = document.createElement('div');
+                    newComment.classList.add('comment');
+                    newComment.textContent = text;
+                    commentsDiv.appendChild(newComment);
+                });
+            });
+        };
+    </script>
+</body>
+</html>
